@@ -1,0 +1,24 @@
+keys:
+  - &master AD2C2F137AC2D58A910F4A2028F93311056DAD8D
+  - &petrus ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHRpPoE22AHrLIrsJ5rVChadnL0eyzQBNAC3QQiC2bAo
+  - &carolus
+creation_rules:
+  - path_regex: ^secrets/common\.yaml$
+    key_groups:
+      - age:
+          - *petrus
+          - *carolus
+        pgp:
+          - *master
+  - path_regex: ^secrets/hosts/petrus\.yaml$
+    key_groups:
+      - age:
+          - *petrus
+        pgp:
+          - *master
+  - path_regex: ^secrets/hosts/carolus\.yaml$
+    key_groups:
+      - age:
+          - *carolus
+        pgp:
+          - *master
